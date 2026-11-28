@@ -259,6 +259,7 @@
 .books-reader {
   width: min(1120px, calc(100vw - 40px));
   max-width: none;
+  max-height: none;
   height: min(86vh, 860px);
   padding: 0;
   border: 1px solid #303437;
@@ -329,6 +330,7 @@
   .book-card-note { display: none; }
   .book-card-open { margin-top: 8px; }
   .books-reader { width: 100vw; height: 100dvh; margin: 0; border: 0; border-radius: 0; }
+  .books-reader .app-grip { display: none; }
   .books-reader-hint { display: none; }
 }
 

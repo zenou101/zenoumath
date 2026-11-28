@@ -457,6 +457,13 @@ function closeViewer() {
 function setupViewer() {
   const dialog = $('siteViewer');
   const frame = $('siteFrame');
+  window.ZenouFrameResize?.({
+    target: dialog,
+    host: dialog.querySelector('.zn-viewer-stage'),
+    key: 'zenou_viewer_size',
+    minWidth: 640,
+    minHeight: 420,
+  });
   const openLink = (id, forceProxy = false, autoProxy = true) => {
     const link = $(id);
     if (!link) return;

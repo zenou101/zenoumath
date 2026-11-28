@@ -1066,8 +1066,46 @@ html[data-motion=calm] .zn-spinner { transition: none; animation: none; }
 .zn-viewer-foot a { margin-left: auto; color: var(--zn-muted); }
 .zn-viewer-foot a:hover { color: var(--zn-text); }
 
+/* Resize grip shared by the framed app windows (website viewer, books reader).
+   It sits in the stage so it floats over the iframe, not the footer links. */
+.app-grip {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid #ffffff33;
+  border-radius: 8px;
+  background: #0b0d0ee6;
+  color: #d6d9db;
+  cursor: nwse-resize;
+  touch-action: none;
+  opacity: .8;
+  transition: opacity .16s ease, border-color .16s ease, color .16s ease;
+}
+.app-grip:hover, .app-grip:focus-visible { opacity: 1; border-color: var(--accent); color: #fff; }
+.app-grip svg { width: 15px; height: 15px; }
+.zn-viewer.is-resizing .zn-viewer-stage iframe,
+.books-reader.is-resizing .books-reader-stage iframe { pointer-events: none; }
+.zn-viewer:fullscreen,
+.books-reader:fullscreen {
+  width: 100vw !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0;
+  border-radius: 0;
+}
+:is(.zn-viewer, .books-reader):fullscreen .app-grip { display: none; }
+@media (max-width: 720px) { .app-grip { display: none; } }
+
 @media (max-width: 700px) {
   .zn-viewer { width: 100vw; height: 100dvh; max-height: none; border: 0; border-radius: 0; margin: 0; }
+  .zn-viewer .app-grip { display: none; }
   .zn-viewer-stage { height: calc(100% - 84px); }
 }
 

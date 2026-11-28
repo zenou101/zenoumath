@@ -140,6 +140,13 @@
     const dialog = $('readerDialog');
     const frame = $('booksFrame');
     const status = $('readerStatus');
+    window.ZenouFrameResize?.({
+      target: dialog,
+      host: dialog.querySelector('.books-reader-stage'),
+      key: 'zenou_reader_size',
+      minWidth: 560,
+      minHeight: 420,
+    });
     let loaded = false;
     const open = () => {
       if (!loaded) {
