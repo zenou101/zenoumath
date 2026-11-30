@@ -273,6 +273,7 @@ function makeCard(game) {
   const name = document.createElement('span');
   name.className = 'zn-game-name';
   name.textContent = game.t;
+  name.title = game.t;
   link.append(art, name);
 
   const tools = document.createElement('div');

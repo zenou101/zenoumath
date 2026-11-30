@@ -1,17 +1,17 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script>/* Temporary fallback until the Cloudflare 301 is live: on the old host, navigate to the destination immediately, keeping the path. Inert on the destination. */(function(){var h=location.hostname.toLowerCase();if(h!=="zenoumath.space"&&h!=="www.zenoumath.space")return;var p=location.pathname;if(/\/index\.html$/.test(p))p=p.replace(/index\.html$/,"/");else if(!/\/$/.test(p)&&!/\.[a-z0-9]+$/i.test(p))p+="/";location.replace("https://stop-smoking-campaign.pages.dev"+p+location.search+location.hash);})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FivePlay · ZenouMath</title>
+<meta name="description" content="FivePlay, five quick games in one frame on ZenouMath.">
 <meta name="theme-color" content="#07080e">
 <link rel="icon" href="../assets/favicon.png" type="image/png">
 <style>
   :root { color-scheme: dark; --ink:#f1f2f3; --muted:#a3a8ad; --line:rgba(255,255,255,.10); }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: #08090a; color: var(--ink); }
-  body { display: flex; flex-direction: column; font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; overflow: hidden; }
+  body { display: flex; flex-direction: column; font: 14px/1.5 "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; overflow: hidden; }
   .bar {
     flex: none; height: 54px; display: flex; align-items: center; gap: 14px;
     padding: 0 16px; border-bottom: 1px solid var(--line);
@@ -25,7 +25,7 @@
   .actions { display: flex; align-items: center; gap: 8px; margin-left: auto; flex: none; }
   .btn {
     border: 1px solid var(--line); background: rgba(255,255,255,.05); color: var(--ink);
-    border-radius: 999px; padding: 7px 13px; font: 700 11.5px/1 system-ui, sans-serif; cursor: pointer;
+    border-radius: 999px; padding: 7px 13px; font: 700 11.5px/1 "Archivo", system-ui, sans-serif; cursor: pointer;
   }
   .btn:hover { border-color: rgb(var(--accent-rgb, 255 255 255) / .55); color: #fff; }
   .stage { position: relative; flex: 1; min-height: 0; background: #000; }
@@ -39,7 +39,7 @@
     width: 54px; height: 54px; margin: 0 auto 16px; display: grid; place-items: center;
     border: 1px solid rgb(var(--accent-rgb, 255 255 255) / .32); border-radius: 14px;
     background: rgb(var(--accent-rgb, 255 255 255) / .08);
-    color: var(--accent); font: 800 20px/1 system-ui, sans-serif;
+    color: var(--accent); font: 800 20px/1 "Archivo", system-ui, sans-serif;
     box-shadow: 0 0 40px rgb(var(--accent-rgb, 255 255 255) / .18);
   }
   .boot h1 { margin: 0 0 8px; font-size: 22px; letter-spacing: -.03em; }
@@ -62,8 +62,11 @@
     .title small { display: none; }
   }
 </style>
-<link rel="stylesheet" href="/css/arcade-shell.css"><script>try{if(!localStorage.getItem('zenoumath.consent'))document.documentElement.classList.add('consent-pending')}catch(e){document.documentElement.classList.add('consent-pending')}setTimeout(function(){document.documentElement.classList.remove('consent-pending')},3000)</script><link rel="stylesheet" href="/css/accent.css"><link rel="stylesheet" href="/css/interface.css?v=24">
-<link rel="stylesheet" href="/css/zenou.css?v=16">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/arcade-shell.css?v=2"><script>try{if(!localStorage.getItem('zenoumath.consent'))document.documentElement.classList.add('consent-pending')}catch(e){document.documentElement.classList.add('consent-pending')}setTimeout(function(){document.documentElement.classList.remove('consent-pending')},3000)</script><link rel="stylesheet" href="/css/accent.css"><link rel="stylesheet" href="/css/interface.css?v=31">
+<link rel="stylesheet" href="/css/zenou.css?v=22">
 </head>
 <body data-arcade-page="fiveplay"><aside class="za-rail" aria-label="Arcade navigation"><a class="za-brand" href="/" aria-label="ZenouMath home"><img class="za-mark" src="/assets/favicon.svg" alt="" width="29" height="29"><span>ZenouMath</span></a><div class="za-scroll"><div class="za-group"><small>ARCADE</small><nav aria-label="Arcade"><a href="/"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/ui-icons.svg#discover"/></svg>Discover</a><a href="/?all=1" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/ui-icons.svg#gamepad"/></svg>All games</a><a href="/?c=gn-math"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/ui-icons.svg#gamepad"/></svg>GN-Math</a><a href="/math-games/"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/ui-icons.svg#calculator"/></svg>Math Games</a></nav></div><div class="za-group"><small>EXPLORE</small><nav aria-label="Explore"><a href="/books/"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/ui-icons.svg#book"/></svg>Books &amp; Manga</a><a href="/web/"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/ui-icons.svg#globe"/></svg>Web</a><a href="/search/"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/ui-icons.svg#search"/></svg>Search</a></nav></div><div class="za-group"><small>GENRES</small><nav aria-label="Genres"><a href="/?c=action"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/ui-icons.svg#bolt"/></svg>Action</a><a href="/?c=racing"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/ui-icons.svg#racing"/></svg>Racing</a><a href="/?c=sports"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/ui-icons.svg#sports"/></svg>Sports</a><a href="/?c=puzzle"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/ui-icons.svg#puzzle"/></svg>Puzzle</a><a href="/?c=adventure"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/ui-icons.svg#adventure"/></svg>Adventure</a></nav></div></div><a class="za-foot" href="/legal/"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/ui-icons.svg#info"/></svg>About Zenou</a></aside>
 <header class="bar">
@@ -169,6 +172,6 @@
 </script>
 
 <script src="/js/atmosphere.js" defer></script>
-<script src="/js/settings.js?v=2026-11-28" defer></script>
+<script src="/js/settings.js?v=2026-11-30c" defer></script>
 </body>
 </html>

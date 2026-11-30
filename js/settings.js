@@ -1062,6 +1062,8 @@
     for (const [href, title, symbol] of primary) {
       const link = document.createElement('a');
       link.href = href;
+      link.setAttribute('aria-label', title);
+      link.title = title;
       link.innerHTML = '<svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/ui-icons.svg#' + symbol + '"/></svg>';
       const text = document.createElement('span');
       text.textContent = title;
@@ -1178,7 +1180,7 @@
   if (!document.querySelector('link[href*="/css/zenou.css"]')) {
     const link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = '/css/zenou.css?v=16';
+    link.href = '/css/zenou.css?v=22';
     document.head.append(link);
   }
 

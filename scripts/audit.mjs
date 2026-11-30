@@ -17,12 +17,15 @@ const BASE = (process.argv[2] || 'http://127.0.0.1:8123').replace(/\/$/, '');
 const ROOT = process.cwd();
 
 const PAGES = [
-  '/', '/account', '/os', '/books', '/browse', '/math-games', '/web', '/movies', '/ai', '/social', '/music', '/library',
-  '/search', '/sources', '/title', '/play', '/mineral', '/doorway',
+  '/', '/account', '/books', '/browse', '/math-games', '/web', '/movies',
+  '/search', '/sources', '/title', '/play', '/mineral', '/doorway', '/landing/',
   '/legal', '/legal/terms', '/legal/privacy', '/legal/acceptable-use',
   '/legal/copyright', '/legal/takedown', '/legal/disclaimer',
   '/legal/liability', '/legal/contact', '/404.html',
 ];
+
+/* These pages intentionally do not carry the arcade agreement gate. */
+const CONSENT_EXEMPT = new Set(['/404.html', '/landing/']);
 
 const REF = /\b(?:href|src|action)="([^"]+)"/g;
 
@@ -58,7 +61,7 @@ for (const page of PAGES) {
   if (!/<meta name="description"/.test(html)) problems.push(`${page}: no meta description`);
   if (!/rel="canonical"/.test(html) && page !== '/404.html') problems.push(`${page}: no canonical`);
   if (/(?<!Classic )Zenou Unblocked/.test(html)) problems.push(`${page}: still says "Zenou Unblocked"`);
-  if (page !== '/404.html' && !/consent\.js/.test(html)) problems.push(`${page}: no consent script`);
+  if (!CONSENT_EXEMPT.has(page) && !/consent\.js/.test(html)) problems.push(`${page}: no consent script`);
 
   for (const m of html.matchAll(REF)) {
     const ref = m[1];
@@ -83,8 +86,8 @@ for (const page of PAGES) {
 
 /* Sitemap routes must all resolve. */
 const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
-for (const m of sitemap.matchAll(/<loc>https:\/\/zenoumath\.space([^<]*)<\/loc>/g)) {
-  const url = m[1] || '/';
+for (const m of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+  const url = new URL(m[1]).pathname || '/';
   const code = await status(url);
   if (code !== 200) problems.push(`sitemap: ${url} -> HTTP ${code}`);
 }

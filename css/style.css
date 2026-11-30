@@ -750,12 +750,13 @@ main {
 }
 .card:hover .card-thumb { transform: scale(1.03); }
 .card-name {
-  display: block;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  min-height: calc(2 * 1.3em + 21px);
   padding: 10px 11px 11px;
   font: 600 13px/1.3 var(--font-body);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 .card-sub {
   display: block;
