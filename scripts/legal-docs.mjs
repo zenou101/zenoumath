@@ -93,7 +93,7 @@ export const DOCS = [
     title: 'Terms of Service | ZenouMath',
     desc: 'The agreement between you and the operator of ZenouMath: permitted use, the site’s (limited) promises, third-party services, and governing law.',
     h1: 'Terms of Service',
-    intro: 'These terms govern your use of zenoumath.space. By accepting the first-visit agreement or continuing to use the site, you agree to them.',
+    intro: 'These terms govern your use of zenou.pages.dev. By accepting the first-visit agreement or continuing to use the site, you agree to them.',
     toc: [
       ['operator', 'Who operates this site'],
       ['what', 'What ZenouMath is'],

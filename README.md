@@ -8,11 +8,11 @@
 
 Browse 6,843 games by genre, shuffle the catalogue when you can't pick, or save a title for later. The same page also hosts the film and TV catalogue, books and web tools.
 
-[![Website](https://img.shields.io/badge/site-stop--smoking--campaign.pages.dev-365781)](https://stop-smoking-campaign.pages.dev/)
+[![Website](https://img.shields.io/badge/site-zenou.pages.dev-365781)](https://zenou.pages.dev/)
 [![Local server](https://img.shields.io/badge/local%20server-Node.js%2020%2B-39724a)](package.json)
 [![Licence](https://img.shields.io/badge/licence-all%20rights%20reserved-545968)](LICENSE)
 
-[**Open the arcade**](https://stop-smoking-campaign.pages.dev/) · [Explore](#explore) · [Run locally](#run-locally)
+[**Open the arcade**](https://zenou.pages.dev/) · [Explore](#explore) · [Run locally](#run-locally)
 
 </div>
 
@@ -22,10 +22,10 @@ Browse 6,843 games by genre, shuffle the catalogue when you can't pick, or save 
 
 | Where to go | What you can do |
 | --- | --- |
-| [**All games**](https://stop-smoking-campaign.pages.dev/?all=1) | Search for a title, browse a genre or use **Shuffle** to pick your next game. |
-| [**Play Later and favourites**](https://stop-smoking-campaign.pages.dev/) | Keep a **Play Later** queue, reopen recently played games, and organise favourites, playlists, ratings and notes. An optional username account syncs them across browsers. |
-| **Media** | Browse [books and manga](https://stop-smoking-campaign.pages.dev/books/) or look up [films and TV shows](https://stop-smoking-campaign.pages.dev/movies/). Playback depends on the external provider. |
-| **Tools** | Open the [web tools](https://stop-smoking-campaign.pages.dev/web/), run a [site search](https://stop-smoking-campaign.pages.dev/search/) or check where content comes from on the [sources page](https://stop-smoking-campaign.pages.dev/sources/). |
+| [**All games**](https://zenou.pages.dev/?all=1) | Search for a title, browse a genre or use **Shuffle** to pick your next game. |
+| [**Play Later and favourites**](https://zenou.pages.dev/) | Keep a **Play Later** queue, reopen recently played games, and organise favourites, playlists, ratings and notes. An optional username account syncs them across browsers. |
+| **Media** | Browse [books and manga](https://zenou.pages.dev/books/) or look up [films and TV shows](https://zenou.pages.dev/movies/). Playback depends on the external provider. |
+| **Tools** | Open the [web tools](https://zenou.pages.dev/web/), run a [site search](https://zenou.pages.dev/search/) or check where content comes from on the [sources page](https://zenou.pages.dev/sources/). |
 
 ## Run locally
 
@@ -59,4 +59,4 @@ Open **http://127.0.0.1:8123**. You can browse the arcade without an API key. Fo
 
 **© 2026 ZenouMath / zenou101. All rights reserved.** The original code and assets are published for viewing and reference. Reuse, modification and redistribution require prior written permission, subject to applicable law and GitHub's Terms of Service. Third-party games, embeds, logos and trademarks retain their respective owners' rights. See the [licence](LICENSE).
 
-ZenouMath is independent of schools and education authorities. [Site terms and privacy](https://stop-smoking-campaign.pages.dev/legal/) · [Report an issue](https://github.com/zenou101/zenoumath/issues).
+ZenouMath is independent of schools and education authorities. [Site terms and privacy](https://zenou.pages.dev/legal/) · [Report an issue](https://github.com/zenou101/zenoumath/issues).

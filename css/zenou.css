@@ -25,7 +25,7 @@
   --zn-warn: #d5b25c;
   --zn-bad: #d97272;
   --zn-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-  --zn-sans: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --zn-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --zn-shell: 1120px;
   --zn-radius: 12px;
   --zn-ease: cubic-bezier(.2, .7, .3, 1);
@@ -1656,13 +1656,6 @@ body[data-arcade-page] .section-title {
   letter-spacing: -.02em;
 }
 
-/* The catalogue heading names the page, so it reads at page-title size rather
-   than the 17px used for shelves inside it. */
-body[data-arcade-page=browse] .catalogue-head .section-title {
-  font: 700 clamp(25px, 3vw, 30px)/1.15 var(--zn-sans);
-  letter-spacing: -.035em;
-}
-
 /* --------------------------------------------------------------- responsive */
 
 @media (max-width: 960px) {
@@ -1719,6 +1712,7 @@ body[data-arcade-page=browse] .catalogue-head .section-title {
   }
   .masthead-links::-webkit-scrollbar { display: none; }
   .masthead-links a { min-width: auto; min-height: 34px; flex-direction: row; gap: 5px; padding: 6px 10px; font-size: 11.5px; }
+  .masthead-links a span { display: inline; }
   .masthead-links svg { width: 14px; height: 14px; }
 
   .zn-main { padding: 18px 14px 44px; }
@@ -1735,18 +1729,13 @@ body[data-arcade-page=browse] .catalogue-head .section-title {
   .zn-site-art { padding: 15px; }
   .zn-site-name { font-size: 11px; }
 
-  #grid.zn-games, #recentGrid.zn-games { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px 8px; }
-  .zn-related .zn-games { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); }
-  html[data-game-layout=compact] #grid.zn-games,
-  html[data-game-layout=compact] #recentGrid.zn-games { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px 8px; }
-  html[data-game-layout=compact] .zn-related .zn-games { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); }
+  #grid.zn-games, #recentGrid.zn-games { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px 8px; }
+  .zn-related .zn-games { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
   .zn-game { padding: 5px; }
-  .zn-game-name { font-size: 12px; padding-top: 6px; }
-  html[data-game-layout=compact] .zn-game-name { font-size: 12px; padding-top: 6px; }
+  .zn-game-name { font-size: 11px; padding-top: 6px; }
   .zn-card-tools { top: 7px; right: 7px; }
-  .zn-card-tools button { width: 30px; height: 30px; }
-  .zn-queue { top: 7px; right: 70px; width: 30px; height: 30px; }
-  .zn-card-tools svg, .zn-queue svg { width: 14px; height: 14px; }
+  .zn-card-tools button { width: 22px; height: 22px; }
+  .zn-queue { top: 7px; right: 54px; width: 22px; height: 22px; }
   .zn-game-badge { top: 7px; left: 7px; font-size: 7.5px; }
   .zn-dir-fav { top: 10px; right: 10px; }
 
@@ -1780,7 +1769,7 @@ body[data-arcade-page=browse] .catalogue-head .section-title {
 
 @media (max-width: 420px) {
   .zn-sites { grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); justify-content: stretch; }
-  #grid.zn-games, #recentGrid.zn-games { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
+  #grid.zn-games, #recentGrid.zn-games { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
   .zn-card-tools, .zn-queue { opacity: 1; }
   .zn-page-head { flex-wrap: wrap; }
   .zn-page-head .zn-actions { width: 100%; }

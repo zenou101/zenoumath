@@ -1,16 +1,16 @@
 {
   "name": "ZenouMath",
   "short_name": "ZenouMath",
-  "description": "A browser arcade of games, books, films and websites. Search the catalogue, save favourites and keep playing in one place.",
+  "description": "A study bench: practice sets, a reference desk, a lecture library, a tutor console and audio for focus. Free, no account, no install.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#08090a",
-  "theme_color": "#08090a",
+  "background_color": "#07080e",
+  "theme_color": "#07080e",
   "orientation": "any",
   "categories": [
-    "games",
-    "entertainment"
+    "education",
+    "productivity"
   ],
   "icons": [
     {
@@ -38,20 +38,16 @@
       "url": "/?all=1"
     },
     {
-      "name": "Catalogue",
-      "url": "/browse/"
-    },
-    {
       "name": "Books & Manga",
       "url": "/books/"
     },
     {
-      "name": "Films",
-      "url": "/movies/"
+      "name": "AI",
+      "url": "/ai/"
     },
     {
-      "name": "Websites",
-      "url": "/web/"
+      "name": "My library",
+      "url": "/library/"
     }
   ]
 }
