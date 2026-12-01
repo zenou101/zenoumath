@@ -2100,3 +2100,29 @@ html[data-site-masthead][data-glow=strong] { --za-glow: .52; }
   .zn-landing-art { display: none; }
   .zn-sites { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+/* Fit every category chip at desktop widths; wrap the controls before the
+   strip has to clip. */
+.zn-chips { gap: 4px; }
+.zn-chip { padding-left: 10px; padding-right: 10px; }
+@media (max-width: 1160px) { .zn-tools { flex-wrap: wrap; } }
+
+/* Phones: a single line of site names, not an empty section header. */
+@media (max-width: 620px) {
+  #sites .zn-sites {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+  #sites .zn-site {
+    min-width: 0;
+    min-height: 20px;
+    padding: 0;
+    border: 0;
+    background: none;
+    gap: 0;
+  }
+  #sites .zn-site-art { display: none; }
+  #sites .zn-site-name { font-size: 12px; }
+  #sites .zn-site:hover .zn-site-name { text-decoration: underline; text-underline-offset: 3px; }
+}
