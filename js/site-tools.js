@@ -42,8 +42,8 @@ function install() {
   launcher.setAttribute('aria-haspopup', 'dialog');
   launcher.setAttribute('aria-keyshortcuts', 'Control+K Meta+K');
   launcher.append(icon('search'), el('span', '', 'Quick search'), el('kbd', '', shortcut));
-  const toggle = rail.querySelector('.sidebar-toggle');
-  if (rail.classList.contains('site-masthead') && toggle) toggle.before(launcher);
+  const anchor = rail.querySelector('.settings-btn, .sidebar-toggle');
+  if (rail.classList.contains('site-masthead') && anchor) anchor.before(launcher);
   else rail.after(launcher);
 
   const dialog = el('dialog', 'quick-dialog');

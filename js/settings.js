@@ -16,7 +16,7 @@
 
   /* ---------- appearance ---------- */
   const THEMES = [
-    ['white', 'White'],
+    ['white', 'Nebula'],
     ['aurora', 'Aurora'],
     ['cyan', 'Cyan'],
     ['violet', 'Violet'],
@@ -1137,7 +1137,7 @@
   }
 
   import('/js/motion.js').catch(() => {});
-  import('/js/site-tools.js?v=2026-11-28').catch(() => {});
+  import('/js/site-tools.js?v=2026-12-01').catch(() => {});
   import('/js/account-sync.js').catch(() => {});
 
   /* ---------- direct key shortcuts (Web shortcuts) ---------- */
@@ -1174,12 +1174,15 @@
     readPrefs: () => readPrefs(),
   };
 
-  /* Load the monochrome shell on pages that have not linked it yet. */
+  /* Load the shared shell on pages that have not linked it yet. The theme
+     layer must stay last, so re-append it after the late stylesheet. */
   if (!document.querySelector('link[href*="/css/zenou.css"]')) {
     const link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = '/css/zenou.css?v=16';
+    link.href = '/css/zenou.css?v=18';
     document.head.append(link);
+    const glow = document.querySelector('link[href*="/css/glow.css"]');
+    if (glow) document.head.append(glow);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', injectButton);
