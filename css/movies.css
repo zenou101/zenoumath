@@ -279,7 +279,7 @@
   font-weight: 800;
   letter-spacing: .04em;
   color: #fff;
-  background: linear-gradient(140deg, rgb(var(--accent-rgb)), rgb(var(--accent-2-rgb)));
+  background: var(--accent);
 }
 
 .movies-stage-name {
@@ -537,12 +537,12 @@
   font-weight: 800;
   letter-spacing: .02em;
   color: #fff;
-  background: linear-gradient(140deg, rgb(var(--accent-rgb)), rgb(var(--accent-2-rgb)));
-  box-shadow: 0 8px 22px -14px rgb(var(--accent-rgb) / .95);
+  background: var(--accent);
+  box-shadow: none;
 }
 
-.movie-card:nth-child(3n+2) .movie-mark { background: linear-gradient(140deg, #22d3ee, rgb(var(--accent-2-rgb))); }
-.movie-card:nth-child(3n+3) .movie-mark { background: linear-gradient(140deg, #f59e0b, rgb(var(--accent-rgb))); }
+.movie-card:nth-child(3n+2) .movie-mark { background: var(--accent); }
+.movie-card:nth-child(3n+3) .movie-mark { background: var(--accent); }
 
 .movie-title { min-width: 0; flex: 1; }
 

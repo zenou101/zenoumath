@@ -4,7 +4,7 @@
 <script>/* Temporary fallback until the Cloudflare 301 is live: on the old host, navigate to the destination immediately, keeping the path. Inert on the destination. */(function(){var h=location.hostname.toLowerCase();if(h!=="zenoumath.space"&&h!=="www.zenoumath.space")return;var p=location.pathname;if(/\/index\.html$/.test(p))p=p.replace(/index\.html$/,"/");else if(!/\/$/.test(p)&&!/\.[a-z0-9]+$/i.test(p))p+="/";location.replace("https://zenou.pages.dev"+p+location.search+location.hash);})();</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#06050f">
+  <meta name="theme-color" content="#0a0908">
   <meta name="description" content="Games and websites on ZenouMath. Search the catalogue, switch between four layouts, save favourites and open permitted sites in the built-in viewer.">
   <title>Games · ZenouMath</title>
   <link rel="canonical" href="https://zenou.pages.dev/">
@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="/css/arcade-discover.css?v=21">
   <link rel="stylesheet" href="/css/interface.css?v=24">
   <link rel="stylesheet" href="/css/zenou.css?v=18">
-<link rel="stylesheet" href="/css/glow.css?v=11">
+<link rel="stylesheet" href="/css/glow.css?v=34">
   <script>
     try {
       if (window.top === window && new URLSearchParams(location.search).get('interface') === 'classic') {
@@ -41,7 +41,7 @@
   <script src="/js/consent.js" defer></script>
   <script type="module" src="/arcade.js?v=redesign-9"></script>
   <script src="/js/atmosphere.js?v=blue-shell" defer></script>
-  <script src="/js/settings.js?v=2026-12-03" defer></script>
+  <script src="/js/settings.js?v=2026-12-04" defer></script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6508074092345504" crossorigin="anonymous"></script>
 </head>
 <body class="arcade-discover">
@@ -80,12 +80,22 @@
       <div class="zn-landing-art" id="landingArt" aria-hidden="true"></div>
     </section>
 
+    <section class="zn-section" id="sites" aria-labelledby="sites-heading">
+      <div class="zn-section-head">
+        <span class="zn-side"></span>
+        <h2 id="sites-heading">Websites</h2>
+        <span class="zn-side"><a href="/web/">All websites</a></span>
+      </div>
+      <div id="siteRow" class="zn-sites"></div>
+    </section>
+
     <header class="zn-page-head">
       <div>
         <h1 id="page-title">Games</h1>
         <p class="zn-page-meta"><span id="updated">Last updated 27 Nov 2026</span> · <span id="count" role="status">Loading games…</span></p>
       </div>
       <div class="zn-actions">
+        <span id="pageInfo" class="zn-page-shown"></span>
         <button class="zn-btn" id="shuffle" type="button" title="Play a random game">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h3c5 0 7 12 12 12h3M18 4l3 2-3 2M3 18h3c2.2 0 3.7-2.3 5.1-5"/></svg>
           <span>Shuffle</span>
@@ -99,15 +109,6 @@
       <kbd aria-hidden="true">/</kbd>
     </label>
 
-    <section class="zn-section" id="sites" aria-labelledby="sites-heading">
-      <div class="zn-section-head">
-        <span class="zn-side"></span>
-        <h2 id="sites-heading">Websites</h2>
-        <span class="zn-side"><a href="/web/">All websites</a></span>
-      </div>
-      <div id="siteRow" class="zn-sites"></div>
-    </section>
-
     <section class="zn-section" id="recentSection" hidden aria-labelledby="recent-heading">
       <div class="zn-section-head">
         <span class="zn-side"></span>
@@ -117,13 +118,8 @@
       <div id="recentGrid" class="zn-games"></div>
     </section>
 
-    <section class="zn-section" id="catalog" aria-labelledby="sectionName">
-      <div class="zn-section-head">
-        <span class="zn-side"></span>
-        <h2 id="sectionName">Games</h2>
-        <span class="zn-side" id="pageInfo"></span>
-      </div>
-
+    <section class="zn-section" id="catalog" aria-labelledby="page-title">
+      <span id="sectionName" hidden></span>
       <div class="zn-tools">
         <div id="filters" class="zn-chips" role="group" aria-label="Game categories"></div>
         <div class="zn-tools-right">
@@ -151,6 +147,7 @@
 
       <div class="zn-more"><button id="more" class="zn-btn" type="button" hidden>Show more</button></div>
     </section>
+
   </main>
 
   <dialog id="gameDetails" class="zn-dialog" aria-labelledby="detailsTitle">

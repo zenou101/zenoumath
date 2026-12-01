@@ -305,24 +305,6 @@
 .card:hover .card-x { opacity: 1; }
 .card-x:hover { color: var(--danger); border-color: rgb(255 92 122 / .6); }
 
-/* ---------------- list view ---------------- */
-html[data-view="list"] body[data-arcade-page="browse"] .grid,
-html[data-view="list"] body[data-arcade-page="browse"] #filteredGrid { grid-template-columns: 1fr; }
-html[data-view="list"] body[data-arcade-page="browse"] .grid .card,
-html[data-view="list"] body[data-arcade-page="browse"] #filteredGrid .card {
-  display: grid;
-  grid-template-columns: 104px 1fr;
-  align-items: center;
-  padding: 0;
-  min-height: 78px;
-}
-html[data-view="list"] body[data-arcade-page="browse"] .card .card-thumb,
-html[data-view="list"] body[data-arcade-page="browse"] .card .card-plaque { height: 100%; aspect-ratio: auto; border-radius: 0; object-fit: cover; }
-html[data-view="list"] body[data-arcade-page="browse"] .card .card-name { padding: 6px 14px; font-size: 14px; }
-html[data-view="list"] body[data-arcade-page="browse"] .card .card-play-badge { display: none; }
-html[data-view="list"] body[data-arcade-page="browse"] .card .card-src { top: auto; bottom: 8px; }
-html[data-view="list"] body[data-arcade-page="browse"] .card .card-rating { left: auto; right: 12px; bottom: 10px; }
-
 /* ---------------- library hub ---------------- */
 .lib-shell { display: grid; gap: 18px; }
 .lib-tabs {

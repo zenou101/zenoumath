@@ -16,7 +16,7 @@
 
   /* ---------- appearance ---------- */
   const THEMES = [
-    ['white', 'Nebula'],
+    ['white', 'Ember'],
     ['aurora', 'Aurora'],
     ['cyan', 'Cyan'],
     ['violet', 'Violet'],
