@@ -1,0 +1,572 @@
+/* Advanced catalogue page.
+ *
+ * The browse page carries its own, denser reading of the arcade: one header,
+ * a sticky control bar and square cards that match the homepage grid. Loaded
+ * after interface.css so it can settle the older page styles without touching
+ * the homepage, which does not load this file.
+ */
+
+body[data-arcade-page=browse] {
+  --cat-bg: #08090a;
+  --cat-surface: #101214;
+  --cat-line: rgba(255, 255, 255, .1);
+  --cat-line-strong: rgba(255, 255, 255, .24);
+  --cat-text: #f1f2f3;
+  --cat-muted: #a3a8ad;
+  --cat-dim: #7c8187;
+  --cat-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --cat-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--cat-bg);
+  color: var(--cat-text);
+  font-family: var(--cat-sans);
+}
+
+body[data-arcade-page=browse] > main#main {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(18px, 2.6vw, 30px) clamp(16px, 3vw, 28px) 72px;
+}
+
+/* ---------------------------------------------------------------- top bar */
+
+body[data-arcade-page=browse] > .topbar {
+  position: relative;
+  z-index: 60;
+  min-height: 62px;
+  padding: 10px clamp(16px, 3vw, 28px);
+  border-bottom: 1px solid var(--cat-line);
+  background: rgba(8, 9, 10, .93);
+  box-shadow: none;
+  backdrop-filter: blur(14px);
+}
+
+body[data-arcade-page=browse] .za-crumb {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--cat-dim);
+  font: 500 11.5px/1 var(--cat-mono);
+}
+
+body[data-arcade-page=browse] .za-crumb i { color: rgba(255, 255, 255, .25); font-style: normal; }
+body[data-arcade-page=browse] .za-crumb a { color: var(--cat-dim); }
+body[data-arcade-page=browse] .za-crumb a:hover { color: var(--cat-text); }
+body[data-arcade-page=browse] .za-crumb strong { color: var(--cat-text); font-weight: 600; }
+
+body[data-arcade-page=browse] .bar-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+body[data-arcade-page=browse] .searchbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: min(300px, 38vw);
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--cat-line);
+  border-radius: 9px;
+  background: #0d0f10;
+  color: var(--cat-dim);
+  transition: border-color .18s ease;
+}
+
+body[data-arcade-page=browse] .searchbox:focus-within { border-color: var(--cat-line-strong); }
+body[data-arcade-page=browse] .searchbox svg { width: 14px; height: 14px; flex: none; }
+
+body[data-arcade-page=browse] .searchbox input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--cat-text);
+  font: 450 12.5px/1 var(--cat-sans);
+}
+
+body[data-arcade-page=browse] .searchbox input::placeholder { color: var(--cat-dim); }
+
+body[data-arcade-page=browse] #randomBtn {
+  height: 38px;
+  padding: 0 15px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: var(--cat-text);
+  color: #08090a;
+  font: 650 12px/1 var(--cat-mono);
+  white-space: nowrap;
+}
+
+body[data-arcade-page=browse] #randomBtn:hover { background: #fff; }
+body[data-arcade-page=browse] #randomBtn .icon { width: 13px; height: 13px; fill: currentColor; }
+
+/* ----------------------------------------------------------------- header */
+
+.cat-head {
+  display: grid;
+  gap: 10px;
+  padding: clamp(6px, 1.4vw, 16px) 0 clamp(18px, 2.4vw, 26px);
+}
+
+.cat-eyebrow {
+  margin: 0;
+  color: var(--cat-dim);
+  font: 600 10px/1 var(--cat-mono);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.cat-title {
+  margin: 0;
+  color: var(--cat-text);
+  font: 800 clamp(30px, 4.4vw, 46px)/1.04 var(--cat-sans);
+  letter-spacing: -.045em;
+}
+
+.cat-lede {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--cat-muted);
+  font: 400 13.5px/1.65 var(--cat-sans);
+}
+
+/* --------------------------------------------------------------- controls */
+
+.browse { margin: 0; }
+
+body[data-arcade-page=browse] .browse .catalogue-head {
+  position: sticky;
+  top: var(--masthead-height, 0px);
+  z-index: 40;
+  margin: 0;
+  padding: 10px 0 12px;
+  border: 0;
+  border-bottom: 1px solid var(--cat-line);
+  border-radius: 0;
+  background: linear-gradient(180deg, rgba(8, 9, 10, .97), rgba(8, 9, 10, .92));
+  box-shadow: none;
+  backdrop-filter: blur(14px);
+}
+
+.browse-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.browse-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.browse-field > span {
+  color: var(--cat-dim);
+  font: 600 9px/1 var(--cat-mono);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.browse-field select {
+  height: 36px;
+  min-width: 148px;
+  padding: 0 30px 0 11px;
+  appearance: none;
+  border: 1px solid var(--cat-line);
+  border-radius: 9px;
+  background: #0d0f10 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23a3a8ad' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 11px center;
+  color: var(--cat-text);
+  font: 600 12px/1 var(--cat-mono);
+  cursor: pointer;
+}
+
+body[data-arcade-page=browse] .browse-tools .chip {
+  height: 36px;
+  padding: 0 13px;
+  border: 1px solid var(--cat-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cat-muted);
+  font: 600 11.5px/1 var(--cat-mono);
+  white-space: nowrap;
+  transition: color .16s ease, background-color .16s ease, border-color .16s ease;
+}
+
+body[data-arcade-page=browse] .browse-tools .chip:hover {
+  color: var(--cat-text);
+  border-color: var(--cat-line-strong);
+  background: rgba(255, 255, 255, .04);
+}
+
+body[data-arcade-page=browse] .browse-tools .chip[aria-pressed=true] {
+  border-color: transparent;
+  background: var(--cat-text);
+  color: #08090a;
+}
+
+.catalog-meta {
+  margin: 10px 0 0;
+  color: var(--cat-dim);
+  font: 500 11.5px/1.3 var(--cat-mono);
+}
+
+.catalog-meta b { color: var(--cat-text); font-weight: 700; }
+
+/* ---------------------------------------------------------- filter sheet */
+
+.filter-panel {
+  display: grid;
+  gap: 14px;
+  margin: 12px 0 0;
+  padding: 16px;
+  border: 1px solid var(--cat-line);
+  border-radius: 13px;
+  background: #0d0f10;
+}
+
+.filter-panel[hidden] { display: none; }
+
+.filter-row { display: grid; gap: 8px; }
+
+.filter-row > span {
+  color: var(--cat-dim);
+  font: 600 9px/1 var(--cat-mono);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.filter-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.filter-chip {
+  height: 30px;
+  padding: 0 11px;
+  border: 1px solid var(--cat-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cat-muted);
+  font: 600 11px/1 var(--cat-mono);
+  cursor: pointer;
+}
+
+.filter-chip:hover { color: var(--cat-text); border-color: var(--cat-line-strong); }
+.filter-chip[aria-pressed=true] { border-color: transparent; background: var(--cat-text); color: #08090a; }
+
+.filter-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+body[data-arcade-page=browse] .filter-foot .btn {
+  min-height: 34px;
+  padding: 0 13px;
+  border-radius: 8px;
+  font: 650 11.5px/1 var(--cat-mono);
+}
+
+body[data-arcade-page=browse] .filter-foot .btn-ghost {
+  border: 1px solid var(--cat-line);
+  background: transparent;
+  color: var(--cat-muted);
+}
+
+body[data-arcade-page=browse] .filter-foot .btn-ghost:hover { color: var(--cat-text); border-color: var(--cat-line-strong); }
+
+body[data-arcade-page=browse] .filter-foot .btn-solid {
+  border: 1px solid transparent;
+  background: var(--cat-text);
+  color: #08090a;
+}
+
+/* ------------------------------------------------------------------ grid */
+
+body[data-arcade-page=browse] .grid,
+body[data-arcade-page=browse] #filteredGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 16px 12px;
+  margin-top: 16px;
+}
+
+body[data-arcade-page=browse] .card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 7px;
+  overflow: hidden;
+  border: 1px solid var(--cat-line);
+  border-radius: 13px;
+  background: #0e1011;
+  color: var(--cat-text);
+  text-decoration: none;
+  backdrop-filter: none;
+  transition: transform .16s var(--ease, ease), border-color .16s ease, box-shadow .16s ease;
+}
+
+body[data-arcade-page=browse] .card:hover,
+body[data-arcade-page=browse] .card:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--cat-line-strong);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, .5);
+}
+
+body[data-arcade-page=browse] :is(.card-thumb, .card-plaque) {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #171a1c;
+}
+
+body[data-arcade-page=browse] .card-plaque {
+  display: grid;
+  place-items: center;
+  color: #cfd3d7;
+  font: 700 20px/1 var(--cat-mono);
+  letter-spacing: -.03em;
+}
+
+body[data-arcade-page=browse] .card-play-badge {
+  inset: 7px 7px auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+  background: radial-gradient(60% 60% at 50% 50%, rgba(7, 8, 10, .3), rgba(7, 8, 10, .62));
+}
+
+body[data-arcade-page=browse] .card-play-badge i {
+  width: 40px;
+  height: 40px;
+  background: var(--cat-text);
+  color: #08090a;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .45);
+}
+
+body[data-arcade-page=browse] .card-name {
+  display: -webkit-box;
+  min-height: 2.7em;
+  padding: 9px 3px 2px;
+  overflow: hidden;
+  color: var(--cat-muted);
+  font: 600 12.5px/1.35 var(--cat-sans);
+  letter-spacing: -.005em;
+  white-space: normal;
+  text-overflow: clip;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+body[data-arcade-page=browse] .card:hover .card-name { color: var(--cat-text); }
+
+body[data-arcade-page=browse] .card-sub {
+  margin: 0;
+  padding: 0 3px 4px;
+  overflow: hidden;
+  color: var(--cat-dim);
+  font-size: 10.5px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+body[data-arcade-page=browse] .card-src {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  max-width: calc(100% - 28px);
+  padding: 3px 7px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 5px;
+  background: rgba(6, 7, 8, .72);
+  color: #dfe2e5;
+  font: 600 8px/1.2 var(--cat-mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  backdrop-filter: blur(4px);
+}
+
+body[data-arcade-page=browse] .card-x {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 6px;
+  background: rgba(6, 7, 8, .78);
+  color: #e6e8ea;
+  font: 600 15px/1 var(--cat-sans);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity .16s ease;
+}
+
+body[data-arcade-page=browse] .card:hover .card-x,
+body[data-arcade-page=browse] .card:focus-within .card-x { opacity: 1; }
+
+/* List view, toggled by #viewBtn on <html data-view>. */
+html[data-view=list] body[data-arcade-page=browse] :is(.grid, #filteredGrid) {
+  grid-template-columns: 1fr;
+  gap: 7px;
+}
+
+html[data-view=list] body[data-arcade-page=browse] .card {
+  flex-direction: row;
+  align-items: center;
+  gap: 11px;
+  padding: 6px 44px 6px 6px;
+}
+
+html[data-view=list] body[data-arcade-page=browse] :is(.card-thumb, .card-plaque) {
+  flex: none;
+  width: 58px;
+  height: 58px;
+  aspect-ratio: auto;
+}
+
+html[data-view=list] body[data-arcade-page=browse] .card-name {
+  min-height: 0;
+  padding: 0;
+  -webkit-line-clamp: 1;
+}
+
+html[data-view=list] body[data-arcade-page=browse] .card-sub { padding: 0; }
+html[data-view=list] body[data-arcade-page=browse] .card-play-badge { display: none; }
+html[data-view=list] body[data-arcade-page=browse] .card-src { display: none; }
+html[data-view=list] body[data-arcade-page=browse] .card-x { top: 50%; right: 10px; transform: translateY(-50%); opacity: 1; }
+
+/* -------------------------------------------------------- results view */
+
+body[data-arcade-page=browse] .filtered-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0 4px;
+}
+
+body[data-arcade-page=browse] .filtered-title {
+  margin: 0;
+  color: var(--cat-text);
+  font: 800 clamp(24px, 3.4vw, 34px)/1.1 var(--cat-sans);
+  letter-spacing: -.04em;
+}
+
+body[data-arcade-page=browse] #filteredView .catalog-meta { flex: 1 1 100%; margin: 0 0 8px; }
+
+body[data-arcade-page=browse] #filteredView .btn-ghost {
+  min-height: 34px;
+  padding: 0 13px;
+  border: 1px solid var(--cat-line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--cat-muted);
+  font: 650 11.5px/1 var(--cat-mono);
+}
+
+body[data-arcade-page=browse] #filteredView .btn-ghost:hover { color: var(--cat-text); border-color: var(--cat-line-strong); }
+body[data-arcade-page=browse] #filteredView .btn-ghost .icon { width: 13px; height: 13px; fill: currentColor; }
+
+/* ------------------------------------------------------- empty and more */
+
+body[data-arcade-page=browse] .sentinel { display: flex; justify-content: center; margin: 26px 0 0; }
+body[data-arcade-page=browse] .sentinel[hidden] { display: none; }
+
+body[data-arcade-page=browse] .sentinel .btn,
+body[data-arcade-page=browse] #moreBtn {
+  min-height: 38px;
+  padding: 0 18px;
+  border: 1px solid var(--cat-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cat-text);
+  font: 650 11.5px/1 var(--cat-mono);
+}
+
+body[data-arcade-page=browse] .sentinel .btn:hover { border-color: var(--cat-line-strong); background: rgba(255, 255, 255, .04); }
+
+body[data-arcade-page=browse] .empty {
+  margin: 18px 0 0;
+  padding: 40px 20px;
+  border: 1px dashed var(--cat-line);
+  border-radius: 13px;
+  color: var(--cat-muted);
+  font: 400 12.5px/1.7 var(--cat-mono);
+  text-align: center;
+}
+
+/* ------------------------------------------------------------- explore */
+
+.cat-explore-head {
+  display: grid;
+  gap: 6px;
+  margin: clamp(34px, 5vw, 54px) 0 4px;
+  padding-top: clamp(22px, 3vw, 32px);
+  border-top: 1px solid var(--cat-line);
+}
+
+.cat-explore-title {
+  margin: 0;
+  color: var(--cat-text);
+  font: 750 clamp(20px, 2.6vw, 26px)/1.15 var(--cat-sans);
+  letter-spacing: -.035em;
+}
+
+.cat-explore-head p {
+  margin: 0;
+  color: var(--cat-dim);
+  font: 400 12.5px/1.6 var(--cat-sans);
+}
+
+body[data-arcade-page=browse] :is(.lp-h2, .section-title) {
+  color: var(--cat-text);
+  font-family: var(--cat-sans);
+  letter-spacing: -.035em;
+}
+
+body[data-arcade-page=browse] .index-strip { margin-top: 8px; border-top: 1px solid var(--cat-line); }
+body[data-arcade-page=browse] .section-head-with-link { margin-top: 34px; }
+body[data-arcade-page=browse] .section-head-with-link .section-title { font-size: 18px; letter-spacing: -.025em; }
+
+/* ---------------------------------------------------------------- mobile */
+
+@media (max-width: 780px) {
+  body[data-arcade-page=browse] > .topbar {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-block: 12px;
+  }
+
+  body[data-arcade-page=browse] .za-crumb { width: 100%; }
+  body[data-arcade-page=browse] .bar-tools { width: 100%; margin-left: 0; }
+  body[data-arcade-page=browse] .searchbox { flex: 1; min-width: 0; }
+
+  body[data-arcade-page=browse] .browse .catalogue-head { top: var(--masthead-height, 0px); }
+  body[data-arcade-page=browse] .grid,
+  body[data-arcade-page=browse] #filteredGrid { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 12px 9px; }
+  .browse-field select { min-width: 128px; }
+}
+
+@media (max-width: 460px) {
+  body[data-arcade-page=browse] #randomBtn span { display: none; }
+  body[data-arcade-page=browse] #randomBtn { width: 38px; padding: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-arcade-page=browse] .card,
+  body[data-arcade-page=browse] .card-x,
+  body[data-arcade-page=browse] .browse-tools .chip { transition: none; }
+}

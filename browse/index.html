@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="/css/arcade-shell.css"><link rel="stylesheet" href="/css/accent.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6508074092345504" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="/css/interface.css?v=24">
+<link rel="stylesheet" href="/css/catalog.css?v=2">
 </head>
 <body data-arcade-page="browse"><aside class="za-rail" aria-label="Arcade navigation"><a class="za-brand" href="/" aria-label="ZenouMath home"><img class="za-mark" src="/assets/favicon.svg" alt="" width="29" height="29"><span>ZenouMath</span></a><div class="za-scroll"><div class="za-group"><small>ARCADE</small><nav aria-label="Arcade"><a href="/"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/ui-icons.svg#discover"/></svg>Discover</a><a href="/?all=1" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/ui-icons.svg#gamepad"/></svg>All games</a><a href="/?c=gn-math"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/ui-icons.svg#gamepad"/></svg>GN-Math</a><a href="/math-games/"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/ui-icons.svg#calculator"/></svg>Math Games</a></nav></div><div class="za-group"><small>EXPLORE</small><nav aria-label="Explore"><a href="/books/"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/ui-icons.svg#book"/></svg>Books &amp; Manga</a><a href="/web/"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/ui-icons.svg#globe"/></svg>Web</a><a href="/search/"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/ui-icons.svg#search"/></svg>Search</a></nav></div><div class="za-group"><small>GENRES</small><nav aria-label="Genres"><a href="/?c=action"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/ui-icons.svg#bolt"/></svg>Action</a><a href="/?c=racing"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/ui-icons.svg#racing"/></svg>Racing</a><a href="/?c=sports"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/ui-icons.svg#sports"/></svg>Sports</a><a href="/?c=puzzle"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/ui-icons.svg#puzzle"/></svg>Puzzle</a><a href="/?c=adventure"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/ui-icons.svg#adventure"/></svg>Adventure</a></nav></div></div><a class="za-foot" href="/legal/"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/ui-icons.svg#info"/></svg>About Zenou</a></aside>
 
@@ -51,9 +52,15 @@
 <main id="main">
 
   <!-- Home view -->
-  <section id="homeView">    <div id="browse" class="browse">
+  <section id="homeView">
+    <header class="cat-head">
+      <p class="cat-eyebrow">Arcade index</p>
+      <h1 class="cat-title">Advanced catalog</h1>
+      <p class="cat-lede">Every game in the catalogue, with its source, download size and play count. Search the whole index or narrow it with filters, then pick a shelf below.</p>
+    </header>
+
+    <div id="browse" class="browse">
       <div class="catalogue-head">
-        <h2 class="section-title">Advanced game catalog</h2>
         <div class="browse-tools">
           <label class="browse-field">
             <span>Sort</span>
@@ -119,56 +126,9 @@
       <p id="emptyState" class="empty" hidden>No games match that. Try a shorter search, the catalogue is sorted by what loads fastest.</p>
     </div>
 
-    <div class="lp-hero">
-      <div class="lp-hero-glow" aria-hidden="true"></div>
-      <div class="lp-hero-inner">
-        <div class="lp-hero-copy">
-          <p class="lp-kicker"><span class="lp-pulse"></span> <span id="lpCount">6,500</span> practice sets · every one runs in this tab</p>
-          <h1 class="lp-title">Discover more games</h1>
-          <p class="lp-deck">Timed drills, spatial puzzles, physics and stunt simulations, logic classics and a few thousand Scratch builds. Warm-ups and practice, not a curriculum: no installs, no sign-in, no new tabs.</p>
-
-          <form class="lp-search" id="lpSearch" role="search" action="/" method="get">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 1-4.32 13.64L3 19.85 3.94 20.8l3.18-3.18A7.5 7.5 0 0 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg>
-            <input id="lpHeroQ" name="q" type="search" placeholder="Try “parkour”, “drift”, “puzzle”…" autocomplete="off" aria-label="Search practice sets">
-            <button class="lp-search-btn" type="submit">Search</button>
-          </form>
-
-          <div class="lp-actions">
-            <button class="btn btn-solid btn-lg" type="button" id="lpRandom">Surprise me</button>
-            <a class="btn btn-lg" href="#browse">Browse the index</a>
-          </div>
-
-          <div id="lpQuick" class="lp-quick" aria-label="Quick links"></div>
-
-          <dl class="lp-facts">
-            <div>
-              <dt id="statTotal">5,710</dt>
-              <dd>practice sets indexed</dd>
-            </div>
-            <div>
-              <dt id="statAdFree">3,909</dt>
-              <dd>start with no pre-roll</dd>
-            </div>
-            <div>
-              <dt>0</dt>
-              <dd>links out, all run here</dd>
-            </div>
-          </dl>
-        </div>
-
-        <div class="lp-hero-art">
-          <a id="heroCard" class="lp-feature" hidden></a>
-          <div id="heroSide" class="lp-side"></div>
-        </div>
-      </div>
-
-      <div class="lp-trend" aria-label="Just added">
-        <div class="lp-trend-head">
-          <span><i></i> Just added · new Scratch builds</span>
-          <button type="button" id="lpFreshAll">See all</button>
-        </div>
-        <div id="heroList" class="hero-list"></div>
-      </div>
+    <div class="cat-explore-head">
+      <h2 class="cat-explore-title">Keep exploring</h2>
+      <p>Shelves, live play counts and picks from across the catalogue.</p>
     </div>
 
     <section class="lp-section lp-vibes-sec">
@@ -227,7 +187,7 @@
 <script src="/js/music-player.js" defer></script>
 <script src="/js/settings.js?v=2026-11-28" defer></script>
 <script src="/js/zenou-plus.js?v=2026-11-28" defer></script>
-<script src="/js/app.js?v=3" defer></script>
+<script src="/js/app.js?v=5" defer></script>
 <script src="/js/consent.js" defer></script>
 </body>
 </html>

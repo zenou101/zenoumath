@@ -53,6 +53,9 @@ function paintFilters() {
     const n = browse.cats.length + (browse.minPlays ? 1 : 0) + (browse.maxMb ? 1 : 0);
     btn.textContent = n ? `Filters · ${n}` : 'Filters';
   }
+  /* Reset filters clears this too, so keep the toggle in step with state. */
+  const adFree = document.getElementById('adFreeToggle');
+  if (adFree) adFree.setAttribute('aria-pressed', String(!!browse.adFree));
 }
 
 /* ---------- local storage ---------- */
@@ -164,6 +167,13 @@ const FEATURED_IDS = [
 const EXCLUDE_FROM_FEATURED = new Set(FEATURED_IDS);
 
 /* ---------- router ---------- */
+/* The same app renders the homepage and /browse/, so navigation has to keep the
+   page it started on. Writing '/' from /browse/ left the address on the
+   homepage while the browse markup was still on screen. */
+const PAGE_BASE = document.body.dataset.arcadePage === 'browse' ? '/browse/' : '/';
+function pageURL(search) {
+  return search ? `${PAGE_BASE}?${search}` : PAGE_BASE;
+}
 function params() {
   return new URLSearchParams(location.search);
 }
@@ -182,16 +192,16 @@ function byName(nameOrCat) {
   return null;
 }
 function goToSearch(q, replace = false) {
-  const url = `/?q=${encodeURIComponent(q)}`;
+  const url = pageURL(`q=${encodeURIComponent(q)}`);
   if (replace) history.replaceState(null, '', url); else history.pushState(null, '', url);
   render();
 }
 function goToCategory(cat) {
-  history.pushState(null, '', `/?c=${encodeURIComponent(cat)}`);
+  history.pushState(null, '', pageURL(`c=${encodeURIComponent(cat)}`));
   render();
 }
 function goHome() {
-  history.pushState(null, '', '/');
+  history.pushState(null, '', PAGE_BASE);
   render();
 }
 
@@ -734,6 +744,10 @@ function escapeHTML(s) {
 function render() {
   const route = currentRoute();
   const searching = route.view === 'search';
+  /* Keep the field in step with the route, except while it is being typed in. */
+  const field = $('#search');
+  const wanted = searching ? route.q : '';
+  if (field && document.activeElement !== field && field.value !== wanted) field.value = wanted;
   const collecting = route.view === 'collection';
   $('#homeView').hidden = searching || collecting;
   $('#filteredView').hidden = !(searching || collecting);
@@ -804,7 +818,7 @@ async function boot() {
       filterBtn.setAttribute('aria-pressed', 'false');
     });
     $('#filterReset')?.addEventListener('click', () => {
-      browse.cats = []; browse.minPlays = 0; browse.maxMb = 0;
+      browse.cats = []; browse.minPlays = 0; browse.maxMb = 0; browse.adFree = false;
       paintFilters();
       renderBrowse();
     });

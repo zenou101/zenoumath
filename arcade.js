@@ -194,6 +194,45 @@ function renderSites() {
   row.replaceChildren(...featured.map(siteCard));
 }
 
+/* Three real covers in the hero, so the intro is not a wall of text. */
+const HERO_PICKS = ['sc-1231016758', 'cg-moto-x3m', 'cg-tanuki-sunset', 'hm-drift-boss'];
+
+function renderLandingArt() {
+  const host = $('landingArt');
+  if (!host) return;
+  const pool = state.games.filter(game => coverFor(game) && !game.availability);
+  if (!pool.length) return;
+  const picks = [];
+  const seen = new Set();
+  const take = game => {
+    if (!game || seen.has(game.id) || picks.length >= 3) return;
+    seen.add(game.id);
+    picks.push(game);
+  };
+  HERO_PICKS.forEach(id => take(pool.find(game => game.id === id)));
+  for (const game of pool) {
+    if (picks.length >= 3) break;
+    if (picks.every(pick => pick.s !== game.s)) take(game);
+  }
+  for (const game of pool) take(game);
+
+  host.replaceChildren(...picks.map((game, index) => {
+    const tile = document.createElement('figure');
+    tile.className = 'zn-landing-tile';
+    tile.dataset.slot = String(index + 1);
+    const img = document.createElement('img');
+    img.src = coverFor(game);
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.addEventListener('error', () => tile.remove(), { once: true });
+    const caption = document.createElement('figcaption');
+    caption.textContent = game.t;
+    tile.append(img, caption);
+    return tile;
+  }));
+}
+
 async function loadSites() {
   try {
     const response = await fetch('/catalog/sites.json', { cache: 'no-cache' });
@@ -366,14 +405,23 @@ function updateHeading() {
       : state.genre ? titleCase(state.genre)
         : browsing ? 'All games' : 'Games';
   $('page-title').textContent = title;
-  $('sectionName').textContent = state.query ? 'Results' : state.favOnly ? 'Favourites' : state.genre ? titleCase(state.genre) : 'Games';
+  $('sectionName').textContent = state.query ? '“' + state.query + '”' : state.favOnly ? 'Favourites' : state.genre ? titleCase(state.genre) : 'Games';
   const count = state.load === 'ready' ? state.matched.length : null;
   $('count').textContent = state.load === 'loading' ? 'Loading games…'
     : state.load === 'error' ? 'Catalogue unavailable'
       : count.toLocaleString() + (count === 1 ? ' game' : ' games');
-  $('pageInfo').textContent = count == null ? '' : count.toLocaleString() + (count === 1 ? ' game' : ' games');
+  $('pageInfo').textContent = count == null ? ''
+    : state.matched.length > state.shown
+      ? `${state.shown.toLocaleString()} of ${count.toLocaleString()}`
+      : count.toLocaleString() + (count === 1 ? ' game' : ' games');
   const landing = $('landing');
   if (landing) landing.hidden = browsing;
+  /* While searching, the result list is the page: drop the duplicate intro meta
+     and the featured website row so the matches start immediately. */
+  const meta = document.querySelector('.zn-page-meta');
+  if (meta) meta.hidden = browsing;
+  const sites = $('sites');
+  if (sites) sites.hidden = browsing;
   const landingGames = $('landingGames');
   if (landingGames) landingGames.textContent = state.load === 'ready' ? state.games.length.toLocaleString() : '—';
   document.title = title === 'Games' ? 'Games · ZenouMath' : title + ' · ZenouMath';
@@ -566,6 +614,7 @@ async function boot() {
       : 'recently');
     renderRecent();
     render();
+    renderLandingArt();
   } catch {
     state.load = 'error';
     state.games = [];
