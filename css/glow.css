@@ -2037,3 +2037,66 @@ html[data-site-masthead][data-glow=off] { --za-glow: 0; }
 html[data-site-masthead][data-glow=soft] { --za-glow: .15; }
 html[data-site-masthead][data-glow=medium] { --za-glow: .32; }
 html[data-site-masthead][data-glow=strong] { --za-glow: .52; }
+
+/* ------------------------------------------------ first-screen composition */
+
+/* Keep the website shortcut visible without letting it push the catalogue off
+   the first screen. */
+#sites { margin-top: 18px; }
+#sites .zn-section-head { margin-bottom: 8px; }
+#sites .zn-section-head h2 {
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ember-dim);
+}
+#sites .zn-section-head h2::before { width: 2px; height: 11px; }
+#sites .zn-section-head .zn-side { font-size: 11px; }
+
+.zn-sites { gap: 8px; }
+.zn-sites .zn-site { padding: 6px 9px; gap: 9px; }
+.zn-sites .zn-site-art { width: 28px; height: 28px; border-radius: 5px; }
+.zn-sites .zn-site-name { font-size: 12px; }
+
+#sites + .zn-page-head { margin-top: 14px; }
+
+.zn-landing {
+  padding-top: clamp(12px, 2.2vw, 24px);
+  padding-bottom: clamp(22px, 2.6vw, 28px);
+}
+.zn-landing-title { font-size: clamp(34px, 4.1vw, 48px); }
+.zn-landing-lede { max-width: 54ch; margin-top: 14px; font-size: 14px; }
+.zn-landing-actions { margin-top: 18px; }
+.zn-landing-stats { margin-top: 18px; }
+.zn-landing-stats div { padding-top: 10px; }
+.zn-search { margin-bottom: 18px; }
+.zn-page-head { margin-bottom: 12px; }
+.zn-section + .zn-section { margin-top: 24px; }
+
+/* One control row: the category chips share the line with layout/sort on
+   desktop instead of wrapping into a second 46px row. */
+.zn-tools { flex-wrap: nowrap; align-items: center; margin-bottom: 10px; }
+.zn-tools-right { flex: none; }
+.zn-chips { flex: 1 1 auto; min-width: 0; }
+@media (max-width: 1100px) { .zn-tools { flex-wrap: wrap; } }
+
+.zn-landing { margin-bottom: 8px; }
+#sites { margin-top: 8px; margin-bottom: 12px; }
+#sites + .zn-page-head { margin-top: 8px; }
+.zn-search { margin-bottom: 10px; }
+
+/* Phones: the four website cards are a whole screen above the catalogue; keep
+   the "Websites / All websites" line as the shortcut and let games lead. */
+@media (max-width: 620px) {
+  #sites .zn-sites { display: none; }
+  #sites .zn-section-head { margin-bottom: 0; }
+  #sites { margin-bottom: 10px; }
+}
+
+/* Tablets: the stacked hero art and 2x2 site cards together push the catalogue
+   a full screen down; keep one compact site row and drop the decorative art. */
+@media (max-width: 900px) {
+  .zn-landing-art { display: none; }
+  .zn-sites { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
