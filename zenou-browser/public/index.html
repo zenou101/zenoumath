@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Browser · ZenouMath</title><link rel="stylesheet" href="/style.css">
+<script defer src="/scramjet/scramjet.js"></script><script defer src="/controller/controller.api.js"></script><script defer src="/utils/scramjet-utils.js"></script><script defer src="/libcurl/index.js"></script><script type="module" src="/app.js"></script></head>
+<body><header><a class="brand" href="https://zenou.pages.dev/web/" rel="noreferrer">ZenouMath<span> / Browser</span></a><span class="status" id="status" role="status">Starting browser…</span></header>
+<main id="browser"><form id="bar" aria-label="Browser navigation">
+<div class="tools"><button type="button" id="back" aria-label="Back" title="Back">←</button><button type="button" id="forward" aria-label="Forward" title="Forward">→</button><button type="button" id="reload" aria-label="Reload" title="Reload">↻</button><button type="button" id="home" aria-label="Home" title="Home">⌂</button></div>
+<input id="address" type="text" aria-label="Search or enter a URL" placeholder="Search or enter a URL" autocomplete="off" spellcheck="false"><button id="go" type="submit">Go</button><button id="full" type="button" aria-label="Fullscreen" title="Fullscreen">⛶</button></form>
+<section id="stage"><div id="start"><span class="mark">Z</span><h1>Explore the web.</h1><p>Browse approved websites on an isolated, private browser.</p><div id="shortcuts"></div><p id="hint" class="hint">Websites must be approved by the server administrator.</p></div><iframe id="view" title="Proxied website" hidden referrerpolicy="no-referrer"></iframe></section></main>
+<footer><span>Scramjet · experimental browser</span><span>Only approved destinations</span></footer></body></html>

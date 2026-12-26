@@ -1,0 +1,7 @@
+PASS - npm test: static files, security headers, Wisp local upgrade, rejected foreign origin/host, strict policy options, local-only guard.
+PASS - real Chromium: Scramjet controller initialized; service worker controlled page; cross-origin isolation active.
+PASS - real Chromium: JavaScript scheme and unapproved hostname rejected.
+PASS - real Chromium: fullscreen and 390px mobile viewport.
+PASS - real Chromium: home resets browser; errors displayed.
+PASS - git apply --check against fetched ZenouMath web/index.html.
+NOT VERIFIED - External HTTPS browsing: example.com returned libcurl SSL connect error (35). No public endpoint deployed or tested.
